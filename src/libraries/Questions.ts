@@ -143,9 +143,10 @@ export default class Generator {
       {
         type : 'list',
         name : 'module-type',
-        default: 'Module - PrimeVue4',
+        default: 'Module - OpenVue',
         message : 'Choose the tech stack of the module: ',
         choices: [
+          "Module - OpenVue",
           "Module - PrimeVue4",
           "Module - Vue3 & PrimeVue3",
           "Module - Vue2 & Buefy"

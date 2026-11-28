@@ -1,0 +1,133 @@
+import {createApp, markRaw} from 'vue';
+import { createPinia, PiniaVuePlugin  } from 'pinia'
+import OpenVue from "openvue/config";
+import { definePreset } from '@openvue/themes';
+import Aura from '@openvue/themes/aura';
+
+import '@/index.css'
+
+//-------------OpenVue Imports
+import BadgeDirective from "openvue/badgedirective";
+import ConfirmDialog from 'openvue/confirmdialog';
+import ConfirmationService from 'openvue/confirmationservice';
+import DialogService from 'openvue/dialogservice'
+import Menu from 'openvue/menu';
+import ProgressBar from 'openvue/progressbar';
+import Ripple from 'openvue/ripple';
+import StyleClass from 'openvue/styleclass';
+import Toast from 'openvue/toast';
+import ToastService from 'openvue/toastservice';
+import Tooltip from 'openvue/tooltip';
+
+import Menubar from "openvue/menubar";
+import Select from "openvue/select";
+import InputNumber from "openvue/inputnumber";
+
+//-------------/OpenVue Imports
+
+//-------------CRUD OpenVue Imports
+
+import Badge from "openvue/badge";
+import Button from "openvue/button";
+import Panel from "openvue/panel";
+import InputText from "openvue/inputtext";
+import Column from "openvue/column";
+import DataTable from "openvue/datatable";
+import Paginator from "openvue/paginator";
+import Divider from "openvue/divider";
+import RadioButton from "openvue/radiobutton";
+import Message from "openvue/message";
+import Tag from "openvue/tag";
+
+import Dialog from "openvue/dialog";
+import Checkbox from "openvue/checkbox";
+import ConfirmPopup from "openvue/confirmpopup";
+import ToggleButton from "openvue/togglebutton";
+
+//-------------/CRUD OpenVue Imports
+
+
+
+//-------------APP
+
+
+import App from './layouts/App.vue'
+import router from './routes/router'
+
+const app = createApp(App);
+
+const pinia = createPinia();
+pinia.use(({ store }) => {
+    store.$router = markRaw(router)
+});
+app.use(pinia);
+app.use(PiniaVuePlugin);
+app.use(router);
+//-------------/APP
+
+const vaahcms = definePreset(Aura, {
+    semantic: {
+        primary: {
+        }
+    }
+});
+
+//-------------OpenVue Use
+app.use(OpenVue, {
+    theme: {
+        preset: vaahcms,
+        darkMode: false,
+    }
+});
+app.use(ConfirmationService);
+app.use(ToastService);
+app.use(DialogService);
+
+app.directive('tooltip', Tooltip);
+app.directive('badge', BadgeDirective);
+app.directive('ripple', Ripple);
+app.directive('styleclass', StyleClass);
+
+
+app.component('ConfirmDialog', ConfirmDialog);
+app.component('Menu', Menu);
+app.component('ProgressBar', ProgressBar);
+app.component('Toast', Toast);
+//-------------/OpenVue Use
+
+// -------------CRUD openvue Use
+
+app.component('Badge', Badge);
+app.component('Button', Button);
+app.component('Panel', Panel);
+app.component('RadioButton', RadioButton);
+app.component('InputText', InputText);
+app.component('Column', Column);
+app.component('Paginator', Paginator);
+app.component('Divider', Divider);
+app.component('DataTable', DataTable);
+app.component('Message', Message);
+app.component('Tag', Tag);
+app.component('Dialog', Dialog);
+app.component('Checkbox', Checkbox);
+app.component('ConfirmPopup', ConfirmPopup);
+app.component('ToggleButton', ToggleButton);
+app.component('Menubar', Menubar);
+app.component('Select', Select);
+app.component('InputNumber', InputNumber);
+
+//-------------/CRUD openvue Use
+
+import InputGroup from "openvue/inputgroup";
+app.component("InputGroup", InputGroup);
+
+import ToggleSwitch from "openvue/toggleswitch";
+app.component("ToggleSwitch", ToggleSwitch);
+
+import FloatLabel from "openvue/floatlabel";
+app.component("FloatLabel", FloatLabel);
+
+app.mount('#app<%= module_name %>')
+
+
+export { app }

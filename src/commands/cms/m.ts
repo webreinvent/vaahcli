@@ -50,7 +50,10 @@ export default class CmsM extends Command {
 
     let source;
 
-    if(this.inputs['module-type'] === 'Module - PrimeVue4')
+    if(this.inputs['module-type'] === 'Module - OpenVue')
+    {
+      source = '/skeletons/vaahcms/module-openvue/';
+    } else if(this.inputs['module-type'] === 'Module - PrimeVue4')
     {
       source = '/skeletons/vaahcms/module-primevue4/';
     } else if(this.inputs['module-type'] === 'Module - Vue3 & PrimeVue3')
