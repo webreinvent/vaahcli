@@ -378,6 +378,7 @@ export default class Generator {
         default: 'Module',
         message : 'For which you want to create CRUD: ',
         choices: [
+          "Module - OpenVue",
           "Module - PrimeVue4",
           "Module - Vue3 & PrimeVue3",
           "Module - Vue2 & Buefy",
