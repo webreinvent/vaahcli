@@ -41,6 +41,7 @@ export default defineConfig({
     },
     server: {
         watch: { usePolling: true, },
+        cors: { origin: true },
         port: <%= webpack_port %>,
         hmr:{
             protocol: 'ws',
