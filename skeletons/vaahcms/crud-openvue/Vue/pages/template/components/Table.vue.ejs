@@ -11,14 +11,15 @@ const useVaah = vaah();
 
     <div v-if="store?.list">
         <!--table-->
-        <DataTable :value="store.list.data"
-                   dataKey="id"
+        <DataTable size="small"
+                   rowHover
                    :rowClass="store.setRowClass"
-                   class="p-datatable-sm p-datatable-hoverable-rows"
+                   :value="store.list.data"
+                   dataKey="id"
                    :nullSortOrder="-1"
                    v-model:selection="store.action.items"
                    stripedRows
-                   responsiveLayout="scroll">
+                   scrollable>
 
             <Column selectionMode="multiple"
                     v-if="store.isListView()"
@@ -113,8 +114,14 @@ const useVaah = vaah();
             </Column>
 
             <template #empty>
-                <div class="text-center py-3">
-                    No records found.
+                <div class="text-center py-6" data-testid="<%= controller_name_lower %>-list_empty">
+                    <i class="pi pi-inbox text-2xl" aria-hidden="true"></i>
+                    <p class="mt-2 mb-3">No <%= controller_name_lower %> match your search — reset the filters, or create a new one.</p>
+                    <Button label="Create"
+                            icon="pi pi-plus"
+                            size="small"
+                            data-testid="<%= controller_name_lower %>-list_empty_create"
+                            @click="store.toForm()" />
                 </div>
             </template>
 

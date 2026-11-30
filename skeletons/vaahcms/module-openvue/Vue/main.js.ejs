@@ -76,7 +76,10 @@ const vaahcms = definePreset(Aura, {
 app.use(OpenVue, {
     theme: {
         preset: vaahcms,
-        darkMode: false,
+        options: {
+            prefix: 'p',
+            darkModeSelector: '.app-dark',
+        },
     }
 });
 app.use(ConfirmationService);
