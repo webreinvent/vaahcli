@@ -87,9 +87,9 @@ const toggleCreateMenu = (event) => {
                 <Panel :pt="root.panel_pt">
                     <template #header>
 
-                        <div class="flex flex-row">
+                        <div class="flex items-center gap-1">
                             <div >
-                                <b class="mr-1"><%= controller_name %></b>
+                                <b><%= controller_name %></b>
                                 <Badge v-if="store.list && store.list.total > 0"
                                        :value="store.list.total">
                                 </Badge>

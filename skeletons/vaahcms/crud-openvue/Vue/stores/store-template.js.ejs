@@ -154,7 +154,7 @@ export const use<%= model_name %>Store = defineStore({
         },
         //---------------------------------------------------------------------
         setRowClass(data){
-            return [{ 'bg-gray-200': data.id == this.route.params.id }];
+            return [{ 'vc-row-active': data.id == this.route.params.id }];
         },
         //---------------------------------------------------------------------
         setViewAndWidth(route_name)
