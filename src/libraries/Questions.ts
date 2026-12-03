@@ -20,7 +20,7 @@ export default class Generator {
         name : 'version',
         default: null,
         message : 'Select the VaahCMS version:',
-        choices: ["VaahCMS 2.x", "VaahCMS 1.x"],
+        choices: ["VaahCMS 3.x", "VaahCMS 2.x", "VaahCMS 1.x"],
       },
 
     ];

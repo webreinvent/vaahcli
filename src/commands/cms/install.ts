@@ -92,6 +92,11 @@ export default class CmsInstall extends Command {
           {
             let self = this;
             let repo = 'webreinvent/vaahcms-ready';
+            if (self.inputs.version === 'VaahCMS 3.x') {
+              repo = 'webreinvent/vaahcms-ready#3.x';
+              self.inputs.documentation = "https://docs.vaah.dev/vaahcms-3x";
+              //repo =  'https://github.com/webreinvent/vaahcms-ready/archive/3.x.zip';
+            }
             if (self.inputs.version === 'VaahCMS 2.x') {
               repo = 'webreinvent/vaahcms-ready#2.x';
               self.inputs.documentation = "https://docs.vaah.dev/vaahcms-2x";
