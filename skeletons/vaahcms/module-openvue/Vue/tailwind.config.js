@@ -6,6 +6,9 @@ export default {
         "!./node_modules",
     ],
     plugins: [require('tailwindcss-primeui')],
+    corePlugins: {
+        preflight: false,
+    },
   theme: {
     extend: {},
   },
